@@ -21,6 +21,7 @@ body {
 body.is-locked { overflow: hidden; }
 main { flex: 1; }
 img, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
 img { height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -87,6 +88,9 @@ h1, h2, h3, h4, p { margin: 0; }
    Header
    ========================================================================== */
 .site-header-slot { height: var(--header-h); }
+/* Ruimte vooraf reserveren, zodat de pagina niet verspringt als de header wordt opgebouwd. */
+[data-site-header] { height: var(--header-h); }
+body[data-hero="true"] [data-site-header] { height: 0; }
 body[data-hero="true"] .site-header-slot { height: 0; }
 
 .site-header {
@@ -189,16 +193,17 @@ body[data-hero="true"] .site-header:not(.is-scrolled) { background: transparent;
   background: var(--c-navy); overflow: hidden; isolation: isolate;
   padding-top: var(--header-h);
 }
-.hero-media {
-  position: absolute; inset: 0 0 0 38%; z-index: -2;
-  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
-}
-.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: var(--c-navy); }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 85% center; }
+/* Foto loopt links en onder vloeiend over in de donkere achtergrond, zodat de headline leesbaar blijft. */
 .hero-media::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, var(--c-navy) 0%, rgba(6,18,37,0.2) 40%, rgba(6,18,37,0) 70%);
+  background:
+    linear-gradient(90deg, var(--c-navy) 0%, rgba(6,18,37,0.88) 26%, rgba(6,18,37,0.35) 50%, rgba(6,18,37,0) 72%),
+    linear-gradient(0deg, var(--c-navy) 0%, rgba(6,18,37,0) 22%),
+    linear-gradient(180deg, rgba(6,18,37,0.55) 0%, rgba(6,18,37,0) 18%);
 }
-.hero-stripes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero-stripes { position: absolute; inset: 0; z-index: -1; pointer-events: none; display: none; }
 .hero-stripes span {
   /* Zelfde coördinaten als .hero-media, zodat de lijnen exact de diagonale rand volgen. */
   position: absolute; inset: 0 0 0 38%;
@@ -310,10 +315,12 @@ body[data-hero="true"] .site-header:not(.is-scrolled) { background: transparent;
   overflow: hidden; isolation: isolate; background: var(--c-black);
 }
 .statement-media { position: absolute; inset: -8% 0; z-index: -2; }
-.statement-media img { width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
+.statement-media img { width: 100%; height: 100%; object-fit: cover; object-position: 80% center; opacity: 0.9; }
 .statement::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(8,8,8,0.6), rgba(8,8,8,0.15) 40%, rgba(8,8,8,0.85));
+  background:
+    linear-gradient(90deg, rgba(8,8,8,0.82) 0%, rgba(8,8,8,0.45) 45%, rgba(8,8,8,0.05) 75%),
+    linear-gradient(180deg, rgba(8,8,8,0.5), rgba(8,8,8,0) 30%, rgba(8,8,8,0) 70%, rgba(8,8,8,0.9));
 }
 .statement-title { font-size: var(--fs-mega); line-height: 0.84; }
 .statement-title span { display: block; }
@@ -352,6 +359,21 @@ body[data-hero="true"] .site-header:not(.is-scrolled) { background: transparent;
   content: ""; position: absolute; z-index: -1; right: calc(8% + 28px); top: -20%; bottom: -20%; width: 3px;
   background: var(--c-turquoise); transform: skewX(var(--skew));
 }
+.page-hero-media {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
+  object-fit: cover; object-position: 75% center; animation: fadeIn 700ms ease both;
+}
+.page-hero--banner, .shop-single-cat .page-hero[data-shop-hero] { height: clamp(380px, 36vw, 520px); display: flex; align-items: flex-start; }
+.shop-single-cat .active-chips:empty { display: block; min-height: 38px; }
+.page-hero--banner .container { width: 100%; }
+.page-hero--banner::before {
+  right: 0; top: 0; bottom: 0; left: 0; width: auto; transform: none;
+  background:
+    linear-gradient(90deg, var(--c-navy) 0%, rgba(6,18,37,0.85) 30%, rgba(6,18,37,0.25) 65%, rgba(6,18,37,0.1) 100%),
+    linear-gradient(0deg, var(--c-navy) 0%, rgba(6,18,37,0) 35%);
+}
+.page-hero--banner::after { right: 6%; width: 10px; background: var(--c-yellow); }
+.page-hero--banner[data-accent="turquoise"]::after { background: var(--c-turquoise); }
 .page-hero .eyebrow { margin-bottom: 1.25rem; }
 .page-hero h1 { font-size: var(--fs-h2); }
 .page-hero p { margin-top: 1.25rem; }
@@ -372,13 +394,14 @@ body[data-hero="true"] .site-header:not(.is-scrolled) { background: transparent;
 .result-count { font-family: var(--f-display); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .result-count strong { color: var(--c-yellow); }
 .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-.toolbar-right .select { max-width: 100%; }
+.toolbar-right .select { max-width: 100%; min-width: 220px; }
 .filters-toggle.btn { display: none; }
 
 /* ==========================================================================
    Productdetail
    ========================================================================== */
 .pdp { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 1rem + 4vw, 5.5rem); align-items: start; }
+[data-pdp] { min-height: calc(100vh - var(--header-h)); }
 .pdp-info { position: sticky; top: calc(var(--header-h) + 2rem); }
 .pdp-cat { margin-bottom: 1rem; }
 .pdp-title { font-size: clamp(3rem, 2rem + 4vw, 6rem); margin-bottom: 1.25rem; }
