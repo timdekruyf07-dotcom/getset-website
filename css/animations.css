@@ -1,0 +1,68 @@
+/* ==========================================================================
+   GetSet — animaties (alleen transform/opacity voor soepele performance)
+   ========================================================================== */
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes lineIn { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes stripeIn { from { opacity: 0; translate: 0 -40px; } to { opacity: 1; translate: 0 0; } }
+@keyframes revealClip { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); } to { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes slideOut { to { opacity: 0; transform: translateX(40px); } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(10px); } }
+
+/* Pagina-overgang */
+body { animation: fadeIn 420ms ease both; }
+body.is-leaving { opacity: 0; transition: opacity 180ms ease; }
+
+/* Hero-intro */
+.hero-media { animation: revealClip 1.2s var(--ease-out) both; }
+.hero-stripes span { animation: stripeIn 1s var(--ease-out) both; }
+.hero-stripes span:nth-child(2) { animation-delay: 120ms; }
+.hero .eyebrow { animation: riseIn 700ms var(--ease-out) 200ms both; }
+.hero-title .mask { display: block; overflow: hidden; padding-right: 0.08em; }
+.hero-title .mask > span { display: block; animation: lineIn 900ms var(--ease-out) both; }
+.hero-title .mask:nth-child(1) > span { animation-delay: 300ms; }
+.hero-title .mask:nth-child(2) > span { animation-delay: 420ms; }
+.hero-text { animation: riseIn 800ms var(--ease-out) 650ms both; }
+.hero-actions { animation: riseIn 800ms var(--ease-out) 800ms both; }
+.hero-scroll, .hero-meta { animation: fadeIn 1s ease 1.2s both; }
+
+/* Scroll reveal — alleen actief zodra JS draait (html.js) */
+.js [data-reveal] { opacity: 0; transform: translateY(36px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: var(--delay, 0ms); }
+.js [data-reveal="fade"] { transform: none; }
+.js [data-reveal="left"] { transform: translateX(-40px); }
+.js [data-reveal="right"] { transform: translateX(40px); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Image reveal: een gekleurd vlak schuift weg */
+.js [data-reveal-image] { position: relative; overflow: hidden; }
+.js [data-reveal-image]::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; background: var(--c-yellow);
+  transform-origin: right; transition: transform 1s var(--ease-in-out) var(--delay, 0ms);
+}
+.js [data-reveal-image].is-visible::before { transform: scaleX(0); }
+.js [data-reveal-image] img { transform: scale(1.15); transition: transform 1.6s var(--ease-out) var(--delay, 0ms); }
+.js [data-reveal-image].is-visible img { transform: scale(1); }
+
+/* Tekst reveal per regel */
+.js [data-reveal-text] .mask { display: block; overflow: hidden; padding-right: 0.08em; }
+.js [data-reveal-text] .mask > span { display: block; transform: translateY(105%); transition: transform 1s var(--ease-out); }
+.js [data-reveal-text] .mask:nth-child(2) > span { transition-delay: 100ms; }
+.js [data-reveal-text] .mask:nth-child(3) > span { transition-delay: 200ms; }
+.js [data-reveal-text].is-visible .mask > span { transform: none; }
+
+[data-parallax] { will-change: transform; }
+
+/* Respecteer voorkeur voor minder beweging */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal], .js [data-reveal-text] .mask > span, .js [data-reveal-image] img { opacity: 1; transform: none; }
+  .js [data-reveal-image]::before { display: none; }
+  .marquee-track { animation: none; }
+  [data-parallax] { transform: none !important; }
+}
