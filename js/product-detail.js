@@ -1,5 +1,5 @@
 // Dynamische productdetailpagina: product.html?id=<product-id>
-import { escapeHTML, icon, formatPrice, categoryById } from './utils.js';
+import { escapeHTML, icon, formatPrice, categoryById, responsiveImg, thumbSrc } from './utils.js';
 import { addToCart } from './cart.js';
 import { productCard } from './products.js';
 import { observeReveal } from './animations.js';
@@ -46,13 +46,13 @@ export function initProductDetail({ products, categories }) {
     <div class="pdp">
       <div class="pdp-gallery" data-reveal="fade">
         <div class="gallery-main">
-          <img src="${escapeHTML(images[0] || '')}" alt="${escapeHTML(product.name)}" width="900" height="900" data-gallery-main>
+          <img ${responsiveImg(images[0], { widths: [512, 1024], sizes: '(max-width: 960px) 100vw, 55vw' })} alt="${escapeHTML(product.imageAlts?.[0] || product.name)}" width="1024" height="1024" fetchpriority="high" data-gallery-main>
         </div>
         ${images.length > 1 ? `
         <div class="gallery-thumbs" role="group" aria-label="Productafbeeldingen">
           ${images.map((src, i) => `
             <button type="button" class="gallery-thumb" data-gallery-thumb="${i}" aria-label="Toon afbeelding ${i + 1} van ${images.length}" ${i === 0 ? 'aria-current="true"' : ''}>
-              <img src="${escapeHTML(src)}" alt="" width="200" height="200" loading="lazy">
+              <img src="${escapeHTML(thumbSrc(src))}" alt="" width="200" height="200" loading="lazy">
             </button>`).join('')}
         </div>` : ''}
       </div>
@@ -95,7 +95,11 @@ export function initProductDetail({ products, categories }) {
   root.querySelectorAll('[data-gallery-thumb]').forEach((thumb) => {
     thumb.addEventListener('click', () => {
       const i = Number(thumb.dataset.galleryThumb);
-      main.src = images[i];
+      const src = images[i];
+      if (/\.webp$/i.test(src)) main.srcset = `${thumbSrc(src)} 512w, ${src} 1024w`;
+      else main.removeAttribute('srcset');
+      main.src = src;
+      main.alt = product.imageAlts?.[i] || product.name;
       main.style.animation = 'none'; void main.offsetWidth; main.style.animation = '';
       root.querySelectorAll('[data-gallery-thumb]').forEach((t) => t.removeAttribute('aria-current'));
       thumb.setAttribute('aria-current', 'true');
