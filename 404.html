@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // GitHub Pages toont deze pagina op elk niet-bestaand pad. Daarom wordt eerst de basis-URL
+    // gezet en daarna pas de stijlen en scripts geladen, zodat relatieve paden overal kloppen
+    // (zowel onder /getset-website/ als op een eigen domein).
+    (function () {
+      var repo = '/getset-website/';
+      var base = location.pathname.indexOf(repo) === 0 ? repo : '/';
+      var css = ['variables', 'style', 'components', 'animations', 'responsive'];
+      var html = '<base href="' + base + '">';
+      for (var i = 0; i < css.length; i++) html += '<link rel="stylesheet" href="css/' + css[i] + '.css">';
+      html += '<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">';
+      html += '<script type="module" src="js/main.js"><\/script>';
+      document.write(html);
+    })();
+  </script>
+  <title>Pagina niet gevonden — GetSet</title>
+  <meta name="description" content="Deze pagina bestaat niet. Ga terug naar de homepage of bekijk de sportpakketten van GetSet.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#061225">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body data-page="404">
+  <a class="skip-link" href="#main" onclick="document.getElementById('main').focus();return false">Direct naar de inhoud</a>
+  <div data-site-header></div>
+
+  <main id="main" class="notfound page-hero" style="border:0" tabindex="-1">
+    <div class="container">
+      <p class="eyebrow">Fout 404</p>
+      <h1 class="display" style="font-size:var(--fs-mega);margin:1rem 0 1.5rem">Off <span class="text-yellow">track.</span></h1>
+      <p class="lead" style="margin-bottom:2.5rem">Deze pagina bestaat niet of is verplaatst. Geen zorgen, iedereen loopt weleens een verkeerde route.</p>
+      <div class="hero-actions">
+        <a class="btn" href="index.html">Terug naar home <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"></use></svg></a>
+        <a class="btn btn--ghost" href="sportpakketten.html">Bekijk de pakketten</a>
+      </div>
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
