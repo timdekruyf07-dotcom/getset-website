@@ -1,6 +1,6 @@
 // Productkaarten, categorieblokken en de collectiepagina (filteren, sorteren, zoeken).
 import {
-  escapeHTML, icon, formatPrice, productUrl, categoryById,
+  escapeHTML, icon, formatPrice, productUrl, categoryById, responsiveImg,
   createFocusTrap, lockScroll, unlockScroll, showOverlay, hideOverlay,
 } from './utils.js';
 import { matchesQuery } from './search.js';
@@ -16,7 +16,7 @@ export function productCard(product, categories, { headingLevel = 3, lazy = true
     <article class="product-card" data-accent="${escapeHTML(cat?.accent || 'yellow')}" data-reveal>
       <div class="product-card-visual">
         <a class="product-card-media" href="${url}" tabindex="-1" aria-hidden="true">
-          <img src="${escapeHTML(product.images?.[0] || '')}" alt="" width="600" height="600" ${lazy ? 'loading="lazy"' : ''} decoding="async">
+          <img ${responsiveImg(product.images?.[0], { widths: [512, 1024], sizes: '(max-width: 560px) 100vw, (max-width: 1180px) 50vw, 25vw' })} alt="" width="1024" height="1024" ${lazy ? 'loading="lazy"' : ''} decoding="async">
         </a>
         ${available ? `<button class="product-card-quick" type="button" data-add-to-cart="${escapeHTML(product.id)}" aria-label="${escapeHTML(product.name)} toevoegen aan winkelwagen">${icon('bag-plus')}</button>` : ''}
       </div>
@@ -53,7 +53,7 @@ export function renderCategoryCards({ products, categories }) {
     const count = products.filter((p) => p.category === c.id).length;
     return `
       <a class="cat-card" data-accent="${escapeHTML(c.accent || 'yellow')}" href="sportpakketten.html?categorie=${encodeURIComponent(c.id)}" data-reveal>
-        <img src="${escapeHTML(c.image)}" alt="" width="900" height="1125" loading="lazy" decoding="async">
+        <img ${responsiveImg(c.image, { widths: [600, 1024], sizes: '(max-width: 720px) 100vw, 50vw' })} alt="" width="1024" height="1280" loading="lazy" decoding="async">
         <span class="cat-card-slash" aria-hidden="true"></span>
         <div class="cat-card-body">
           <p class="eyebrow cat-card-label">${escapeHTML(c.tagline || '')}</p>
@@ -144,6 +144,25 @@ export function initShop({ products, categories }) {
     el.title.textContent = only ? only.name : 'Sportpakketten';
     if (el.intro) el.intro.textContent = only ? only.description : 'Complete pakketten, samengesteld voor jouw start. Kies je sport, vergelijk de pakketten en ga van start.';
     document.title = `${only ? `${only.name} sportpakketten` : 'Sportpakketten'} — GetSet`;
+    updateBanner(only);
+  }
+
+  // Fotografische header voor een enkele sport (alleen als de categorie een banner heeft).
+  const hero = document.querySelector('[data-shop-hero]');
+  const bannerImg = document.querySelector('[data-shop-banner]');
+  function updateBanner(cat) {
+    if (!hero || !bannerImg) return;
+    const show = Boolean(cat?.banner);
+    hero.classList.toggle('page-hero--banner', show);
+    hero.dataset.accent = cat?.accent || '';
+    bannerImg.hidden = !show;
+    if (!show) return;
+    const sm = cat.banner.replace(/\.webp$/i, '-sm.webp');
+    if (bannerImg.getAttribute('src') !== cat.banner) {
+      bannerImg.srcset = `${sm} 900w, ${cat.banner} 1792w`;
+      bannerImg.src = cat.banner;
+      bannerImg.alt = cat.bannerAlt || '';
+    }
   }
 
   function renderChips() {
