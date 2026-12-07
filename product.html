@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sportpakket — GetSet</title>
+  <meta name="description" content="Bekijk de inhoud van dit GetSet-sportpakket en ontdek of het bij jouw start past.">
+  <meta name="theme-color" content="#061225">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="GetSet">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:title" content="Sportpakket — GetSet">
+  <meta property="og:description" content="Bekijk de inhoud van dit GetSet-sportpakket.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="product">
+  <a class="skip-link" href="#main">Direct naar de inhoud</a>
+  <div data-site-header></div>
+
+  <main id="main">
+    <section class="section" style="padding-top:clamp(2rem,1.5rem + 2vw,3.5rem)">
+      <div class="container">
+        <nav aria-label="Kruimelpad">
+          <ol class="breadcrumb">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="sportpakketten.html">Sportpakketten</a></li>
+            <li><a href="sportpakketten.html" data-breadcrumb-cat>Sport</a></li>
+            <li aria-current="page" data-breadcrumb-current>Pakket</li>
+          </ol>
+        </nav>
+        <div data-pdp>
+          <div class="pdp" aria-hidden="true">
+            <div class="gallery-main skeleton"></div>
+            <div><div class="sk-line skeleton" style="height:80px;margin-bottom:1rem"></div><div class="sk-line skeleton" style="height:16px;width:70%"></div></div>
+          </div>
+        </div>
+        <p class="pdp-note" data-load-error hidden>Dit pakket kon niet worden geladen. Vernieuw de pagina of probeer het later opnieuw.</p>
+      </div>
+    </section>
+
+    <section class="section section--black" data-related hidden aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow--turq">Meer pakketten</p>
+            <h2 class="display h2" id="related-title">Ook interessant.</h2>
+          </div>
+          <a class="link-arrow" href="sportpakketten.html">Alle pakketten <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"></use></svg></a>
+        </div>
+        <div class="product-grid product-grid--3" data-related-grid></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
