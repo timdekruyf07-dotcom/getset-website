@@ -32,6 +32,8 @@ js/         main.js (startpunt), utils.js (gedeelde helpers), navigation.js, pro
             product-detail.js, cart.js, checkout.js, forms.js, search.js, animations.js
 data/       products.json, categories.json, settings.json
 assets/     logo/, icons/ (sprite.svg, favicon.svg), images/ (hero, products, categories, lifestyle)
+docs/       image-prompts.md (prompts en specificaties van de foto's)
+tools/      convert_images.py (bronfoto's omzetten naar WebP)
 ```
 
 Afwijkingen van de voorgestelde structuur: `js/utils.js` (gedeelde functies, voorkomt dubbele code), `js/forms.js` (validatie gedeeld door checkout en contact) en twee informatiepagina's waar de footer naar linkt. Er is geen `assets/fonts/`, omdat de lettertypen (Barlow Condensed en Inter) via Google Fonts worden geladen.
@@ -76,35 +78,26 @@ Na het opslaan en pushen naar `main` wordt de website automatisch opnieuw gepubl
 
 ## Afbeeldingen
 
-De bijgevoegde afbeeldingen (logo, flyer, productfoto) waren niet beschikbaar tijdens de bouw. Daarom staan er **tijdelijke, merkgebonden SVG-placeholders** in de site (met de tekst "AFBEELDING VOLGT"). Er zijn geen kapotte afbeeldingen of verwijzingen naar niet-bestaande bestanden.
+De site gebruikt 17 fotorealistische campagnefoto's (conceptvisualisaties, gegenereerd met Figma AI). Prompts, bronmaten en de plek van elke foto staan in [`docs/image-prompts.md`](docs/image-prompts.md). Er staan bewust geen logo's of teksten op de verpakkingen.
+
+Elke foto bestaat in twee WebP-versies: `<naam>.webp` (groot) en `<naam>-sm.webp` (klein). De browser kiest via `srcset`/`sizes` zelf de juiste versie; miniaturen in winkelwagen, zoeken en galerij gebruiken altijd de kleine.
+
+| Map | Bestanden |
+|---|---|
+| `assets/images/hero/` | `hero-getset` |
+| `assets/images/categories/` | `category-padel`, `category-running`, `padel-banner`, `running-banner` |
+| `assets/images/lifestyle/` | `getset-concept`, `brand-statement`, `about-getset`, `lifestyle-getset` |
+| `assets/images/products/` | per pakket `<id>` en `<id>-flatlay` (8 foto's) |
+
+**Foto vervangen of toevoegen:** zet de nieuwe bronfoto (jpg/png, zelfde naam) in een map en draai `python3 tools/convert_images.py <map> .` (vereist Python met Pillow). Het script maakt beide WebP-versies in de juiste map. Upload die via GitHub (Add file → Upload files). Voor een nieuw product: voeg de naam toe aan `SPEC` in het script en zet de paden in `images` van `data/products.json`.
+
+**Fotoheader per sport:** `banner` in `data/categories.json`. Staat er geen banner, dan blijft de header op de collectiepagina rustig zonder foto.
 
 ### Logo
-1. Upload het definitieve logo als `assets/logo/getset-logo.png`.
+1. Upload het definitieve logo als `assets/logo/getset-logo.png` (transparante achtergrond).
 2. Zet in `data/settings.json`: `"logo": "assets/logo/getset-logo.png"`.
 
-Tot die tijd staat "GETSET" als tekst in de header en footer. Het logo zelf is niet nagemaakt of aangepast. De favicon (`assets/icons/favicon.svg`) is een neutraal merkaccent; vervang hem gerust door een versie van het logo.
-
-### Benodigde foto's
-
-| Bestand (aanbevolen) | Gebruikt in | Aanbevolen formaat | Placeholder nu |
-|---|---|---|---|
-| `assets/images/hero/hero-getset.webp` | Hero homepage (productfoto geopend pakket) | 2000 × 1400 | `hero/hero-getset.svg` |
-| `assets/images/categories/category-padel.webp` | Categorieblok + galerij | 1200 × 1500 (4:5) | `categories/category-padel.svg` |
-| `assets/images/categories/category-running.webp` | Categorieblok + galerij | 1200 × 1500 (4:5) | `categories/category-running.svg` |
-| `assets/images/lifestyle/lifestyle-padel.webp` | Concept-sectie, Over ons, galerij | 1200 × 1500 (4:5) | `lifestyle/lifestyle-padel.svg` |
-| `assets/images/lifestyle/lifestyle-running.webp` | Over ons, galerij | 1500 × 1200 (5:4) | `lifestyle/lifestyle-running.svg` |
-| `assets/images/lifestyle/brand-statement.webp` | Brand statement (fullscreen) | 2400 × 1500 | `lifestyle/brand-statement.svg` |
-| `assets/images/products/padel-starter-pack.webp` | Productkaart, productpagina | 1200 × 1200 (1:1) | `products/padel-starter-pack.svg` |
-| `assets/images/products/padel-pro-pack.webp` | idem | 1200 × 1200 | `products/padel-pro-pack.svg` |
-| `assets/images/products/running-starter-pack.webp` | idem | 1200 × 1200 | `products/running-starter-pack.svg` |
-| `assets/images/products/running-performance-pack.webp` | idem | 1200 × 1200 | `products/running-performance-pack.svg` |
-
-**Vervangen:** upload de `.webp` en pas het pad aan:
-- productfoto's en galerij → `images` in `data/products.json`
-- categoriefoto's → `image` in `data/categories.json`
-- hero, concept, brand statement en Over ons → het `src`-attribuut in `index.html` / `over-ons.html`
-
-Tip: comprimeer foto's (bijv. via squoosh.app) tot ongeveer 150–300 kB per stuk.
+Tot die tijd staat "GETSET" als tekst in de header en footer. De favicon (`assets/icons/favicon.svg`) is een neutraal merkaccent tot het logo er is.
 
 ---
 
@@ -140,7 +133,7 @@ Daarna wordt elke push naar `main` automatisch opnieuw gepubliceerd. Het bestand
 
 ## Getest
 
-Lokaal getest met Playwright (Chromium) onder het pad `/getset-website/`, op 360, 390, 768, 1024, 1440 en 1920 px: geen consolefouten, geen kapotte afbeeldingen, geen horizontale overflow. Functioneel getest: navigatie, mobiel menu, zoeken, filters, sorteren, lege weergave, productpagina's, winkelwagen (toevoegen, aantallen, verwijderen, totalen, localStorage tussen pagina's), checkout- en contactvalidatie, 404 op diepere paden en reduced motion. Lighthouse is niet gemeten.
+Lokaal getest met Playwright (Chromium) onder het pad `/getset-website/`, op 360, 390, 768, 1024, 1440 en 1920 px: 55 automatische controles, geen consolefouten, geen kapotte afbeeldingen, geen horizontale overflow. Functioneel getest: navigatie, mobiel menu, zoeken, filters, sorteren, lege weergave, fotoheader per sport, productpagina's en galerij, winkelwagen (toevoegen, aantallen, verwijderen, totalen, localStorage tussen pagina's), checkout- en contactvalidatie, 404 op diepere paden en reduced motion. Layout shift (CLS) lokaal gemeten: maximaal 0,005. Lighthouse is niet gemeten.
 
 ## Mogelijke uitbreidingen
 
