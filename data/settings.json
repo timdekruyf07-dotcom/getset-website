@@ -1,0 +1,20 @@
+{
+  "companyName": "GetSet",
+  "slogan": "GET READY. GET STARTED.",
+  "logo": "",
+  "description": "GetSet stelt complete sportpakketten samen, zodat je zonder eindeloos zoekwerk kunt beginnen met een nieuwe sport.",
+  "currency": "EUR",
+  "locale": "nl-NL",
+  "contact": {
+    "email": "",
+    "phone": ""
+  },
+  "social": {
+    "instagram": "",
+    "tiktok": ""
+  },
+  "forms": {
+    "contactEndpoint": ""
+  },
+  "demoMode": true
+}
