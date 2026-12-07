@@ -23,8 +23,8 @@
 }
 
 @media (max-width: 960px) {
-  .hero-media { inset: 0; clip-path: none; animation-name: fadeIn; }
-  .hero-media::after { background: linear-gradient(180deg, rgba(6,18,37,0.6) 0%, rgba(6,18,37,0.82) 45%, var(--c-navy) 100%); }
+  .hero-media img { object-position: 80% center; }
+  .hero-media::after { background: linear-gradient(180deg, rgba(6,18,37,0.55) 0%, rgba(6,18,37,0.7) 45%, var(--c-navy) 100%); }
   .hero-stripes { display: none; }
   .hero-content { padding-block: 3rem 7rem; }
   .hero-meta { display: none; }
@@ -69,6 +69,7 @@
   .categories-grid { grid-template-columns: 1fr; }
   .categories-grid > :nth-child(even) { margin-top: 0; }
   .cat-card { aspect-ratio: 4 / 4.4; }
+  .cat-card-slash { right: 6%; width: 8px; top: -10%; bottom: 58%; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
   .form-grid { grid-template-columns: 1fr; }
   .values-grid { grid-template-columns: 1fr; }
@@ -78,11 +79,22 @@
   .concept-media::before { right: -0.75rem; bottom: -0.75rem; }
   .concept-tag { left: 0; }
   .hero-scroll { display: none; }
+  /* Mobiel: product in het bovenste deel, tekst eronder op de vervaagde onderkant. */
+  .hero { align-items: flex-end; }
+  .hero-media { bottom: auto; height: 62%; }
+  .hero-media img { object-position: 78% center; }
+  .hero-media::after { background: linear-gradient(180deg, rgba(6,18,37,0.5) 0%, rgba(6,18,37,0.1) 30%, rgba(6,18,37,0.55) 70%, var(--c-navy) 100%); }
+  .hero-content { padding-block: 42vh 3.5rem; }
+  .statement-media img { object-position: 82% center; }
+  .statement::after { background: linear-gradient(180deg, rgba(8,8,8,0.55), rgba(8,8,8,0.55) 50%, rgba(8,8,8,0.92)); }
+  .page-hero-media { object-position: 80% center; }
+  .page-hero--banner::before { background: linear-gradient(180deg, rgba(6,18,37,0.35) 0%, rgba(6,18,37,0.75) 55%, var(--c-navy) 100%); }
   .hero-actions .btn { flex: 1 1 100%; }
   .section-head { margin-bottom: 2.5rem; }
   .pdp-contents { grid-template-columns: 1fr; }
   .shop-toolbar { align-items: stretch; }
-  .toolbar-right { width: 100%; justify-content: space-between; }
+  .toolbar-right { width: 100%; justify-content: space-between; flex-wrap: nowrap; }
+  .toolbar-right .select { flex: 1; min-width: 0; }
 }
 
 @media (max-width: 560px) {
@@ -100,6 +112,7 @@
 @media (max-width: 400px) {
   .footer-top { grid-template-columns: 1fr; }
   .hero-title { font-size: 3.1rem; }
+  .cat-card .link-arrow { font-size: 0.85rem; letter-spacing: 0.06em; }
   .icon-btn { width: 40px; }
 }
 
