@@ -32,7 +32,6 @@ js/         main.js (startpunt), utils.js (gedeelde helpers), navigation.js, pro
             product-detail.js, cart.js, checkout.js, forms.js, search.js, animations.js
 data/       products.json, categories.json, settings.json
 assets/     logo/, icons/ (sprite.svg, favicon.svg), images/ (hero, products, categories, lifestyle)
-.github/workflows/deploy.yml   automatische publicatie naar GitHub Pages
 ```
 
 Afwijkingen van de voorgestelde structuur: `js/utils.js` (gedeelde functies, voorkomt dubbele code), `js/forms.js` (validatie gedeeld door checkout en contact) en twee informatiepagina's waar de footer naar linkt. Er is geen `assets/fonts/`, omdat de lettertypen (Barlow Condensed en Inter) via Google Fonts worden geladen.
@@ -112,11 +111,11 @@ Tip: comprimeer foto's (bijv. via squoosh.app) tot ongeveer 150–300 kB per stu
 ## Publiceren met GitHub Pages (eenmalig)
 
 1. Ga naar de repository op GitHub → **Settings** → **Pages**.
-2. Kies bij **Build and deployment → Source** voor **GitHub Actions**.
-3. Ga naar het tabblad **Actions**, open **Deploy naar GitHub Pages** en klik op **Run workflow** (of push een wijziging naar `main`).
-4. Na ongeveer een minuut staat de site op `https://timdekruyf07-dotcom.github.io/getset-website/`.
+2. Kies bij **Build and deployment → Source** voor **Deploy from a branch**.
+3. Kies bij **Branch** voor `main` en map `/ (root)` en klik op **Save**.
+4. Na een tot twee minuten staat de site op `https://timdekruyf07-dotcom.github.io/getset-website/` (de status zie je bovenaan dezelfde pagina en onder het tabblad **Actions**).
 
-Daarna wordt elke push naar `main` automatisch gepubliceerd. De workflow controleert eerst of de JSON-bestanden geldig zijn; een tikfout in `products.json` stopt dus de publicatie in plaats van de webshop te breken.
+Daarna wordt elke push naar `main` automatisch opnieuw gepubliceerd. Het bestand `.nojekyll` zorgt dat GitHub de bestanden ongewijzigd serveert. Controleer na het aanpassen van een JSON-bestand of het nog geldig is (bijv. via jsonlint.com); een tikfout laat de producten niet laden.
 
 **Eigen domein later:** Settings → Pages → Custom domain. Alle paden zijn relatief, dus er hoeft niets aan de code te veranderen.
 
