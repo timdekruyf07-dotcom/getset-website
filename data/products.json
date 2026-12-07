@@ -1,0 +1,78 @@
+[
+  {
+    "id": "padel-starter-pack",
+    "slug": "padel-starter-pack",
+    "name": "Padel Starter Pack",
+    "category": "padel",
+    "price": 49.95,
+    "shortDescription": "Alles wat je nodig hebt voor je eerste potjes padel.",
+    "description": "Het Padel Starter Pack is samengesteld voor iedereen die net begint met padel. Je krijgt de basis die je nodig hebt om de baan op te gaan, zonder eerst zelf uit te zoeken welke spullen je moet kopen. Pak je tas in en speel.",
+    "images": [
+      "assets/images/products/padel-starter-pack.svg",
+      "assets/images/lifestyle/lifestyle-padel.svg",
+      "assets/images/categories/category-padel.svg"
+    ],
+    "contents": ["Padelracket", "Padelballen", "Overgrip", "Sporthanddoek"],
+    "audience": "Voor beginners die padel willen proberen of net zijn begonnen en een complete basisuitrusting zoeken.",
+    "available": true,
+    "featured": true,
+    "sortOrder": 1
+  },
+  {
+    "id": "padel-pro-pack",
+    "slug": "padel-pro-pack",
+    "name": "Padel Pro Pack",
+    "category": "padel",
+    "price": 79.95,
+    "shortDescription": "Een uitgebreider pakket voor spelers die vaker de baan op gaan.",
+    "description": "Het Padel Pro Pack bevat alles uit de basis, aangevuld met extra's die handig zijn als je regelmatig speelt. Met gripspray, extra overgrips en een bidon ben je voorbereid op langere sessies en meerdere wedstrijden per week.",
+    "images": [
+      "assets/images/products/padel-pro-pack.svg",
+      "assets/images/lifestyle/lifestyle-padel.svg",
+      "assets/images/categories/category-padel.svg"
+    ],
+    "contents": ["Padelracket", "Padelballen", "Gripspray", "Overgrips", "Sporthanddoek", "Bidon"],
+    "audience": "Voor spelers die al een paar keer gespeeld hebben en hun uitrusting in één keer willen uitbreiden.",
+    "available": true,
+    "featured": true,
+    "sortOrder": 2
+  },
+  {
+    "id": "running-starter-pack",
+    "slug": "running-starter-pack",
+    "name": "Running Starter Pack",
+    "category": "hardlopen",
+    "price": 29.95,
+    "shortDescription": "De handige basis voor je eerste kilometers.",
+    "description": "Het Running Starter Pack helpt je op weg met de accessoires die het hardlopen een stuk prettiger maken. Van sokken tot een telefoonhouder en reflecterende accessoires voor als het donker wordt: je hoeft alleen nog je schoenen aan te trekken.",
+    "images": [
+      "assets/images/products/running-starter-pack.svg",
+      "assets/images/lifestyle/lifestyle-running.svg",
+      "assets/images/categories/category-running.svg"
+    ],
+    "contents": ["Hardloopsokken", "Sportbidon", "Telefoonhouder", "Reflecterende accessoires"],
+    "audience": "Voor beginnende hardlopers die willen starten met een paar rondjes per week.",
+    "available": true,
+    "featured": true,
+    "sortOrder": 3
+  },
+  {
+    "id": "running-performance-pack",
+    "slug": "running-performance-pack",
+    "name": "Running Performance Pack",
+    "category": "hardlopen",
+    "price": 49.95,
+    "shortDescription": "Uitgebreid pakket voor lopers die verder en vaker willen.",
+    "description": "Het Running Performance Pack is bedoeld voor lopers die een stap verder willen zetten. Naast de basis krijg je een hardloopriem om je spullen kwijt te kunnen en een sporthanddoek voor na de training. Ideaal als je toewerkt naar langere afstanden.",
+    "images": [
+      "assets/images/products/running-performance-pack.svg",
+      "assets/images/lifestyle/lifestyle-running.svg",
+      "assets/images/categories/category-running.svg"
+    ],
+    "contents": ["Hardloopsokken", "Hardloopriem", "Sportbidon", "Reflecterende accessoires", "Sporthanddoek", "Telefoonhouder"],
+    "audience": "Voor lopers die regelmatig trainen en zich willen voorbereiden op langere afstanden.",
+    "available": true,
+    "featured": true,
+    "sortOrder": 4
+  }
+]
