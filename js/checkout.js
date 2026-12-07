@@ -1,5 +1,5 @@
 // Demonstratie-checkout. Er worden geen betaalgegevens gevraagd en niets wordt verzonden.
-import { escapeHTML, icon, formatPrice } from './utils.js';
+import { escapeHTML, icon, formatPrice, thumbSrc } from './utils.js';
 import { getCart, onCartChange, clearCart } from './cart.js';
 import { setupValidation, formData } from './forms.js';
 
@@ -22,7 +22,7 @@ function renderSummary(container) {
     <h2 class="display">Besteloverzicht</h2>
     <div>${cart.lines.map(({ product, qty, lineTotal }) => `
       <div class="summary-item">
-        <img src="${escapeHTML(product.images?.[0] || '')}" alt="" width="64" height="64" loading="lazy">
+        <img src="${escapeHTML(thumbSrc(product.images?.[0]))}" alt="" width="64" height="64" loading="lazy">
         <div><strong>${escapeHTML(product.name)}</strong><span>Aantal: ${qty} × ${formatPrice(product.price)}</span></div>
         <span class="price">${formatPrice(lineTotal)}</span>
       </div>`).join('')}
