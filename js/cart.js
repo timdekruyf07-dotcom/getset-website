@@ -1,6 +1,6 @@
 // Winkelwagen: opslag in localStorage, berekeningen en het uitschuifbare paneel.
 import {
-  formatPrice, toCents, fromCents, escapeHTML, icon, productUrl, categoryById,
+  formatPrice, toCents, fromCents, escapeHTML, icon, productUrl, categoryById, thumbSrc,
   toast, createFocusTrap, lockScroll, unlockScroll, showOverlay, hideOverlay,
 } from './utils.js';
 
@@ -165,7 +165,7 @@ function renderDrawer() {
     const cat = categoryById(categories, product.category);
     return `
       <div class="cart-item" data-id="${escapeHTML(product.id)}">
-        <div class="cart-item-img"><img src="${escapeHTML(product.images?.[0] || '')}" alt="" width="84" height="84" loading="lazy"></div>
+        <div class="cart-item-img"><img src="${escapeHTML(thumbSrc(product.images?.[0]))}" alt="" width="84" height="84" loading="lazy"></div>
         <div>
           <span class="cart-item-cat">${escapeHTML(cat?.name || '')}</span>
           <a class="cart-item-name" href="${productUrl(product)}">${escapeHTML(product.name)}</a>
