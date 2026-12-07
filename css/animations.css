@@ -6,7 +6,7 @@
 @keyframes riseIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @keyframes lineIn { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes stripeIn { from { opacity: 0; translate: 0 -40px; } to { opacity: 1; translate: 0 0; } }
-@keyframes revealClip { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); } to { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); } }
+@keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
@@ -20,7 +20,8 @@ body { animation: fadeIn 420ms ease both; }
 body.is-leaving { opacity: 0; transition: opacity 180ms ease; }
 
 /* Hero-intro */
-.hero-media { animation: revealClip 1.2s var(--ease-out) both; }
+.hero-media { animation: fadeIn 900ms ease both; }
+.hero-media img { animation: heroZoom 2.2s var(--ease-out) both; }
 .hero-stripes span { animation: stripeIn 1s var(--ease-out) both; }
 .hero-stripes span:nth-child(2) { animation-delay: 120ms; }
 .hero .eyebrow { animation: riseIn 700ms var(--ease-out) 200ms both; }
