@@ -52,12 +52,12 @@
 }
 .cat-card[data-accent="turquoise"] { --accent: var(--c-turquoise); }
 .cat-card img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; z-index: -2;
   transition: transform 1.2s var(--ease-out);
 }
 .cat-card::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(6,18,37,0) 35%, rgba(6,18,37,0.92) 100%);
+  background: linear-gradient(180deg, rgba(6,18,37,0) 30%, rgba(6,18,37,0.6) 58%, rgba(6,18,37,0.95) 100%);
 }
 .cat-card:hover img { transform: scale(1.06); }
 .cat-card-slash {
