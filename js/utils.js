@@ -43,6 +43,19 @@ export function normalize(text = '') {
   return String(text).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
 }
 
+/**
+ * Responsive afbeelding: bij een .webp-foto hoort altijd een kleinere variant "<naam>-sm.webp".
+ * Geeft de attributen src, srcset en sizes terug (andere formaten krijgen alleen src).
+ */
+export function responsiveImg(src = '', { widths = [512, 1024], sizes = '100vw' } = {}) {
+  if (!/\.webp$/i.test(src)) return `src="${escapeHTML(src)}"`;
+  const sm = thumbSrc(src);
+  return `src="${escapeHTML(src)}" srcset="${escapeHTML(sm)} ${widths[0]}w, ${escapeHTML(src)} ${widths[1]}w" sizes="${sizes}"`;
+}
+
+/** Kleine variant voor miniaturen (winkelwagen, zoeken, galerij). */
+export const thumbSrc = (src = '') => (/\.webp$/i.test(src) ? src.replace(/\.webp$/i, '-sm.webp') : src);
+
 export function productUrl(product) {
   return `product.html?id=${encodeURIComponent(product.slug || product.id)}`;
 }
