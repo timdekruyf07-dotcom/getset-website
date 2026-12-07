@@ -53,7 +53,8 @@ Alle producten staan in **`data/products.json`**. Een nieuw product toevoegen = 
   "price": 49.95,                      // getal, punt als decimaalteken
   "shortDescription": "…",             // op productkaarten
   "description": "…",                  // op de productpagina
-  "images": ["assets/images/products/padel-starter-pack.svg", "…"],
+  "images": ["assets/images/products/padel-starter-pack.webp", "assets/images/products/padel-starter-pack-flatlay.webp"],
+  "imageAlts": ["Beschrijving van foto 1", "Beschrijving van foto 2"],
   "contents": ["Padelracket", "Padelballen"],
   "audience": "Voor wie het pakket bedoeld is",
   "available": true,                   // false = "Binnenkort", niet bestelbaar
