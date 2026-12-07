@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afrekenen (demonstratie) — GetSet</title>
+  <meta name="description" content="Rond je GetSet-bestelling af. Dit is een demonstratie: er wordt niets betaald of verzonden.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#061225">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main">Direct naar de inhoud</a>
+  <div data-site-header></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Kruimelpad"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Afrekenen</li></ol></nav>
+        <p class="eyebrow">Checkout</p>
+        <h1 class="display">Afrekenen.</h1>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:clamp(2.5rem,2rem + 2vw,4rem)" data-checkout>
+      <div class="container">
+        <div data-checkout-empty hidden>
+          <div class="empty-state">
+            <p class="display">Je winkelwagen is leeg.</p>
+            <p>Voeg eerst een sportpakket toe voordat je gaat afrekenen.</p>
+            <a class="btn" href="sportpakketten.html">Bekijk de pakketten <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"></use></svg></a>
+          </div>
+        </div>
+
+        <div class="checkout-grid" data-checkout-main>
+          <div>
+            <div class="demo-banner" role="note">
+              <svg aria-hidden="true"><use href="assets/icons/sprite.svg#info"></use></svg>
+              <p><strong>Demonstratiebestelling.</strong> GetSet heeft nog geen betaalsysteem. Je kunt de bestelling doorlopen, maar er wordt niets betaald, niets verzonden en je gegevens worden nergens opgeslagen of gedeeld.</p>
+            </div>
+            <form class="form-grid" data-checkout-form novalidate>
+              <h2 class="display full" style="font-size:2rem">Jouw gegevens</h2>
+              <div class="field full">
+                <label for="co-name">Naam</label>
+                <input id="co-name" name="name" type="text" autocomplete="name" data-validate="required name">
+                <span class="field-error"></span>
+              </div>
+              <div class="field full">
+                <label for="co-email">E-mailadres</label>
+                <input id="co-email" name="email" type="email" autocomplete="email" inputmode="email" data-validate="required email">
+                <span class="field-error"></span>
+              </div>
+              <div class="field full">
+                <label for="co-address">Adres (straat en huisnummer)</label>
+                <input id="co-address" name="address" type="text" autocomplete="street-address" data-validate="required">
+                <span class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="co-postcode">Postcode</label>
+                <input id="co-postcode" name="postcode" type="text" autocomplete="postal-code" placeholder="1234 AB" data-validate="required postcode">
+                <span class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="co-city">Woonplaats</label>
+                <input id="co-city" name="city" type="text" autocomplete="address-level2" data-validate="required">
+                <span class="field-error"></span>
+              </div>
+              <div class="full">
+                <button type="submit" class="btn btn--block">Demonstratiebestelling bevestigen <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"></use></svg></button>
+                <p class="pdp-note">Er wordt geen betaling gestart. Een echte betaalprovider kan later worden gekoppeld.</p>
+              </div>
+            </form>
+          </div>
+          <aside class="order-summary" data-order-summary aria-label="Besteloverzicht"></aside>
+        </div>
+
+        <div data-checkout-done hidden aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
