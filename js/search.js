@@ -1,6 +1,6 @@
 // Zoekpaneel in de header en de gedeelde zoekfunctie voor de collectiepagina.
 import {
-  escapeHTML, icon, normalize, formatPrice, productUrl, categoryById,
+  escapeHTML, icon, normalize, formatPrice, productUrl, categoryById, thumbSrc,
   createFocusTrap, lockScroll, unlockScroll, showOverlay, hideOverlay,
 } from './utils.js';
 
@@ -55,7 +55,7 @@ export function initSearch({ products, categories }) {
     const found = products.filter((p) => matchesQuery(p, q, categories)).slice(0, 6);
     results.innerHTML = found.map((p) => `
       <a class="search-result" href="${productUrl(p)}">
-        <img src="${escapeHTML(p.images?.[0] || '')}" alt="" width="56" height="56" loading="lazy">
+        <img src="${escapeHTML(thumbSrc(p.images?.[0]))}" alt="" width="56" height="56" loading="lazy">
         <div><strong>${escapeHTML(p.name)}</strong><span>${escapeHTML(categoryById(categories, p.category)?.name || '')}</span></div>
         <span>${formatPrice(p.price)}</span>
       </a>`).join('');
