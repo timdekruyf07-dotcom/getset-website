@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — GetSet</title>
+  <meta name="description" content="Heb je een vraag over de GetSet-sportpakketten? Stuur ons een bericht via het contactformulier.">
+  <meta name="theme-color" content="#061225">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GetSet">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:title" content="Contact — GetSet">
+  <meta property="og:description" content="Stel je vraag aan GetSet.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Direct naar de inhoud</a>
+  <div data-site-header></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Kruimelpad"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Contact</li></ol></nav>
+        <p class="eyebrow">Contact</p>
+        <h1 class="display" data-reveal-text><span class="mask"><span>Let's talk</span></span><span class="mask"><span class="text-yellow">sport.</span></span></h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div class="contact-aside" data-reveal>
+          <h2 class="display">Vraag over een pakket?</h2>
+          <p>Twijfel je welk pakket bij je past, of wil je meer weten over GetSet? Stuur ons een bericht, dan denken we met je mee.</p>
+          <div class="contact-line">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#chat"></use></svg>
+            <div><span>Contactformulier</span>Vul het formulier in met je vraag.</div>
+          </div>
+          <div class="contact-line" data-contact-email hidden>
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#mail"></use></svg>
+            <div><span>E-mail</span><a href="contact.html"></a></div>
+          </div>
+          <div class="contact-line">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#info"></use></svg>
+            <div><span>Veelgestelde vragen</span><a href="index.html#faq" style="text-decoration:underline;text-underline-offset:3px">Bekijk de FAQ</a></div>
+          </div>
+        </div>
+
+        <div data-reveal style="--delay:120ms">
+          <div class="demo-banner" role="note">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#info"></use></svg>
+            <p><strong>Demonstratie.</strong> Dit formulier verstuurt nog geen echte berichten. Je invoer wordt alleen gecontroleerd en nergens opgeslagen.</p>
+          </div>
+          <form class="form-grid" data-contact-form novalidate>
+            <div class="field">
+              <label for="ct-name">Naam</label>
+              <input id="ct-name" name="name" type="text" autocomplete="name" data-validate="required name">
+              <span class="field-error"></span>
+            </div>
+            <div class="field">
+              <label for="ct-email">E-mailadres</label>
+              <input id="ct-email" name="email" type="email" autocomplete="email" inputmode="email" data-validate="required email">
+              <span class="field-error"></span>
+            </div>
+            <div class="field full">
+              <label for="ct-subject">Onderwerp</label>
+              <input id="ct-subject" name="subject" type="text" data-validate="required">
+              <span class="field-error"></span>
+            </div>
+            <div class="field full">
+              <label for="ct-message">Bericht</label>
+              <textarea id="ct-message" name="message" data-validate="required min10"></textarea>
+              <span class="field-error"></span>
+            </div>
+            <div class="full">
+              <button type="submit" class="btn">Verstuur bericht <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"></use></svg></button>
+            </div>
+          </form>
+          <div class="form-status" data-contact-status role="status" tabindex="-1" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
