@@ -5,7 +5,10 @@
     "label": "Padel",
     "tagline": "Smash your start.",
     "description": "Racket, ballen en alles eromheen. Klaar voor de baan.",
-    "image": "assets/images/categories/category-padel.svg",
+    "image": "assets/images/categories/category-padel.webp",
+    "imageAlt": "Padelspeler slaat een forehand op een donkere indoor padelbaan",
+    "banner": "assets/images/categories/padel-banner.webp",
+    "bannerAlt": "Lege padelbaan met racket en ballen in avondlicht",
     "accent": "yellow",
     "sortOrder": 1
   },
@@ -15,7 +18,10 @@
     "label": "Running",
     "tagline": "Run your start.",
     "description": "De accessoires voor je eerste en volgende kilometers.",
-    "image": "assets/images/categories/category-running.svg",
+    "image": "assets/images/categories/category-running.webp",
+    "imageAlt": "Hardloper op een natte stadsstraat in het ochtendlicht",
+    "banner": "assets/images/categories/running-banner.webp",
+    "bannerAlt": "Hardloper op een brug in de stad tijdens het blauwe uur",
     "accent": "turquoise",
     "sortOrder": 2
   }
