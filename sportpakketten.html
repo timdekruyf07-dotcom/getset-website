@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sportpakketten — GetSet</title>
+  <meta name="description" content="Bekijk alle GetSet-sportpakketten voor padel en hardlopen. Filter op sport en prijs, vergelijk de inhoud en kies het pakket dat bij jouw start past.">
+  <meta name="theme-color" content="#061225">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GetSet">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:title" content="Sportpakketten — GetSet">
+  <meta property="og:description" content="Complete sportpakketten voor padel en hardlopen.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#main">Direct naar de inhoud</a>
+  <div data-site-header></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Kruimelpad"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Sportpakketten</li></ol></nav>
+        <p class="eyebrow">Shop</p>
+        <h1 class="display" data-shop-title>Sportpakketten</h1>
+        <p class="lead" data-shop-intro>Complete pakketten, samengesteld voor jouw start. Kies je sport, vergelijk de pakketten en ga van start.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:clamp(2.5rem,2rem + 2vw,4rem)" aria-label="Productoverzicht">
+      <div class="container shop-layout" data-shop>
+        <aside class="filters" id="filters" data-filters aria-label="Filters">
+          <div class="filters-head">
+            <h2 class="display">Filters</h2>
+            <button class="icon-btn" type="button" data-filters-close aria-label="Filters sluiten"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#close"></use></svg></button>
+          </div>
+
+          <form class="filter-group" role="search" action="sportpakketten.html">
+            <h2><label for="shop-search">Zoeken</label></h2>
+            <div class="filter-search">
+              <svg aria-hidden="true"><use href="assets/icons/sprite.svg#search"></use></svg>
+              <input class="input" id="shop-search" name="q" type="search" placeholder="Bijv. racket, bidon…" autocomplete="off" data-shop-search>
+            </div>
+          </form>
+
+          <fieldset class="filter-group" style="border:0;padding:0;margin:0">
+            <legend class="sr-only">Sport</legend>
+            <h2 aria-hidden="true">Sport</h2>
+            <ul data-cat-filters></ul>
+          </fieldset>
+
+          <div class="filter-group range-wrap">
+            <h2><label for="price-range">Maximale prijs</label></h2>
+            <output for="price-range" data-price-output>Alle prijzen</output>
+            <input type="range" id="price-range" data-price-range>
+            <div class="range-scale" data-price-scale></div>
+          </div>
+
+          <button type="button" class="clear-filters" data-clear-filters hidden>Alle filters wissen</button>
+          <button type="button" class="btn btn--block filters-apply" data-filters-close>Toon resultaten</button>
+        </aside>
+
+        <div>
+          <div class="shop-toolbar">
+            <p class="result-count" data-result-count aria-live="polite">Pakketten laden…</p>
+            <div class="toolbar-right">
+              <button type="button" class="btn btn--ghost btn--sm filters-toggle" data-filters-toggle aria-expanded="false" aria-controls="filters"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#filter"></use></svg> Filters</button>
+              <label class="sr-only" for="shop-sort">Sorteren</label>
+              <select class="select" id="shop-sort" data-shop-sort></select>
+            </div>
+          </div>
+          <div class="active-chips" data-active-chips></div>
+          <div class="product-grid product-grid--3" data-shop-grid>
+            <div class="product-card product-card--skeleton" aria-hidden="true"><div class="product-card-media skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton" style="width:60%"></div></div>
+            <div class="product-card product-card--skeleton" aria-hidden="true"><div class="product-card-media skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton" style="width:60%"></div></div>
+            <div class="product-card product-card--skeleton" aria-hidden="true"><div class="product-card-media skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton" style="width:60%"></div></div>
+          </div>
+          <p class="pdp-note" data-load-error hidden>De producten konden niet worden geladen. Vernieuw de pagina of probeer het later opnieuw.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
