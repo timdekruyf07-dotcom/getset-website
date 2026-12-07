@@ -15,6 +15,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
+  <script>
+    // Reserveer direct ruimte voor de fotoheader als er één sport in de URL staat (voorkomt verspringen).
+    (function () { var c = new URLSearchParams(location.search).get('categorie'); if (c && c.indexOf(',') < 0) document.documentElement.classList.add('shop-single-cat'); })();
+  </script>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
@@ -27,7 +31,8 @@
   <div data-site-header></div>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero" data-shop-hero>
+      <img class="page-hero-media" data-shop-banner alt="" width="1792" height="768" sizes="100vw" decoding="async" hidden>
       <div class="container">
         <nav aria-label="Kruimelpad"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Sportpakketten</li></ol></nav>
         <p class="eyebrow">Shop</p>
