@@ -1,0 +1,22 @@
+[
+  {
+    "id": "padel",
+    "name": "Padel",
+    "label": "Padel",
+    "tagline": "Smash your start.",
+    "description": "Racket, ballen en alles eromheen. Klaar voor de baan.",
+    "image": "assets/images/categories/category-padel.svg",
+    "accent": "yellow",
+    "sortOrder": 1
+  },
+  {
+    "id": "hardlopen",
+    "name": "Hardlopen",
+    "label": "Running",
+    "tagline": "Run your start.",
+    "description": "De accessoires voor je eerste en volgende kilometers.",
+    "image": "assets/images/categories/category-running.svg",
+    "accent": "turquoise",
+    "sortOrder": 2
+  }
+]
