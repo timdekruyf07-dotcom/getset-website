@@ -1,0 +1,77 @@
+# Tijdelijke workflow: pakt GetSet-fotos-upload.zip uit, controleert alle 34 foto's
+# en verwijdert daarna de zip en zichzelf. Bestaande bestanden worden nooit overschreven.
+name: Foto's uitpakken (eenmalig)
+
+on:
+  push:
+    paths:
+      - .github/workflows/unpack-photos.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip controleren
+        run: |
+          test -f GetSet-fotos-upload.zip
+          echo "c93ae5e0a57d9ec8d981edecce24a6f0e8e5ce13  GetSet-fotos-upload.zip" | sha1sum -c -
+
+      - name: Uitpakken zonder iets te overschrijven
+        run: unzip -n GetSet-fotos-upload.zip
+
+      - name: Alle 34 foto's controleren
+        run: |
+          cat > /tmp/fotos.sha1 <<'SUMS'
+          4a6e2293e3f34fb5ca2a872e4f7ea6b0225d96c7  assets/images/categories/category-padel-sm.webp
+          ff345cb96ba53a8edda10a9a6c1e814221641aa3  assets/images/categories/category-padel.webp
+          a806f7b75b55cc95b6e5c590d62f0586868a2d94  assets/images/categories/category-running-sm.webp
+          f9e4862ee8d1143a503f6e92cb7de957b9588632  assets/images/categories/category-running.webp
+          b2ba7f20b46c212f0086381d465aeb48593aec01  assets/images/categories/padel-banner-sm.webp
+          5a39da1fd18e34a18b1a22056b6ba34a8f7bebba  assets/images/categories/padel-banner.webp
+          f6264a7cdd77ecfb3780c420e163ba518e83b90f  assets/images/categories/running-banner-sm.webp
+          d0495a2d1570a6230515fa1ba3c66d7577b9ff05  assets/images/categories/running-banner.webp
+          0999effbbaa7468b731672e94bc355420acdcc00  assets/images/hero/hero-getset-sm.webp
+          9e5e22a7d1f8999a5999a62cfb20e30d739ac464  assets/images/hero/hero-getset.webp
+          c42edd5694beaeca1921963f703b52af348b44e6  assets/images/lifestyle/about-getset-sm.webp
+          4e7d4eec81969c42cba1d144c5094817ba82bf59  assets/images/lifestyle/about-getset.webp
+          53e16da349da83a0e68a602d4cf815b6cb39e29e  assets/images/lifestyle/brand-statement-sm.webp
+          96bb8081da7db0de5716789ac771268aaf1e3f0f  assets/images/lifestyle/brand-statement.webp
+          1bad948774ca15247a8b797b3f1c23084411fd68  assets/images/lifestyle/getset-concept-sm.webp
+          cae734fc03cec1728cbcaaf1763b3d4f569f3d45  assets/images/lifestyle/getset-concept.webp
+          d96db1837dfd956404b8d42f0e118ab5093ebd84  assets/images/lifestyle/lifestyle-getset-sm.webp
+          00602f3a8440500efb55fbeb5d7d01e6d0a8034e  assets/images/lifestyle/lifestyle-getset.webp
+          535e449e8300f1e5a92ee3ce1a8de81bdbac36d6  assets/images/products/padel-pro-pack-flatlay-sm.webp
+          ac386bfb90ef4a2b8be963aae1d4fad748b1315f  assets/images/products/padel-pro-pack-flatlay.webp
+          c31ff63d0bc9c35ba67a26cf8ef96a87063bded0  assets/images/products/padel-pro-pack-sm.webp
+          06e75c8e21a67ef94af88479d8a44f36f8e4f6fa  assets/images/products/padel-pro-pack.webp
+          fccddc6eb093c4036a46cf5ce47e67be14c3a1d5  assets/images/products/padel-starter-pack-flatlay-sm.webp
+          64f4346af4c5bab85ac24547e59ad16bcb112258  assets/images/products/padel-starter-pack-flatlay.webp
+          5f3958e89e240bdc94bc08550d3072b9369cdcfd  assets/images/products/padel-starter-pack-sm.webp
+          67de2fcad299d081f26f04bda0e071f7099fa4c9  assets/images/products/padel-starter-pack.webp
+          77bc8a93ac45f4d0ea8aa38b3289503003cb4282  assets/images/products/running-performance-pack-flatlay-sm.webp
+          2fd80459e640023bb30c11353d8d0100873eea54  assets/images/products/running-performance-pack-flatlay.webp
+          12d753ea7c2e24d0860c48c6a11d80706afcf330  assets/images/products/running-performance-pack-sm.webp
+          1b572c26a3c93459d100db5ce7f3d02f42eedfdd  assets/images/products/running-performance-pack.webp
+          fc63a297e68ef398a0cbb0c90ecb3d873db132c2  assets/images/products/running-starter-pack-flatlay-sm.webp
+          8a9fc0546548c6171c1aa66642052d7df1e0a8dc  assets/images/products/running-starter-pack-flatlay.webp
+          179ce8d1677a32d834936417e799362b103b0d83  assets/images/products/running-starter-pack-sm.webp
+          58e1091b55efc5ccc804ce7a05315b26a7ec62f3  assets/images/products/running-starter-pack.webp
+          SUMS
+          sed -i 's/^ *//' /tmp/fotos.sha1
+          test "$(wc -l < /tmp/fotos.sha1)" -eq 34
+          sha1sum -c /tmp/fotos.sha1
+
+      - name: Committen en opruimen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images
+          git rm -q GetSet-fotos-upload.zip .github/workflows/unpack-photos.yml
+          git commit -m "feat: add campaign photography (WebP, 34 files)" -m "Unpacked and verified from GetSet-fotos-upload.zip; zip and temporary workflow removed."
+          git push
