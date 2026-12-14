@@ -16,5 +16,60 @@
   "forms": {
     "contactEndpoint": ""
   },
+  "legal": {
+    "tradeName": "Stichting Studentenbedrijf",
+    "studentCompanyName": "GetSet",
+    "streetAddress": "Postbus 116",
+    "postalCode": "3870 CC",
+    "city": "Hoevelaken",
+    "country": "Nederland",
+    "chamberOfCommerce": "91915775",
+    "vatNumber": "NL865815720B01",
+    "educationalInstitution": "MBO ROC Aventus Apeldoorn",
+    "termsUrl": "algemene-voorwaarden.html",
+    "withdrawalUrl": "herroepingsrecht.html",
+    "privacyUrl": "privacy.html",
+    "shippingReturnsUrl": "verzending-retourneren.html"
+  },
+  "shipping": {
+    "carrier": "",
+    "cost": null,
+    "freeShippingThreshold": null,
+    "deliveryTime": "",
+    "availableCountries": [
+      "Nederland"
+    ],
+    "pickupAvailable": false
+  },
+  "returns": {
+    "returnPeriodDays": null,
+    "customerPaysReturnShipping": null,
+    "returnAddress": {
+      "name": "GetSet",
+      "street": "",
+      "postalCode": "",
+      "city": "",
+      "country": "Nederland"
+    }
+  },
+  "checkout": {
+    "enabled": false,
+    "requireTermsAcceptance": true,
+    "requireShippingAddress": true,
+    "orderEndpoint": ""
+  },
+  "payments": {
+    "provider": "mollie",
+    "enabled": false,
+    "mode": "test",
+    "createPaymentEndpoint": "",
+    "paymentStatusEndpoint": ""
+  },
+  "integration": {
+    "studentCompanyPlatform": "Studentenbedrijf.nl",
+    "dashboardUrl": "https://elo.studentenbedrijf.nl/dashboard",
+    "teacherApproved": false,
+    "mollieApproved": false
+  },
   "demoMode": true
 }
