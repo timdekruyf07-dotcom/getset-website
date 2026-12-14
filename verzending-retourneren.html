@@ -1,50 +1,785 @@
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
   <title>Verzending en retourneren — GetSet</title>
-  <meta name="description" content="Informatie over verzending en retourneren bij GetSet.">
+
+  <meta
+    name="description"
+    content="Alles over de verzending, levertijden, verzendkosten, retournering en terugbetaling van jouw GetSet sportpakket."
+  >
+
   <meta name="theme-color" content="#061225">
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
+
+  <link
+    rel="icon"
+    href="assets/icons/favicon.svg"
+    type="image/svg+xml"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap"
+  >
+
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
+
   <script type="module" src="js/main.js"></script>
+
 </head>
+
 <body data-page="info">
-  <a class="skip-link" href="#main">Direct naar de inhoud</a>
+
+  <a class="skip-link" href="#main">
+    Direct naar de inhoud
+  </a>
+
   <div data-site-header></div>
 
   <main id="main">
+
+    <!-- PAGE HERO -->
+
     <section class="page-hero">
+
       <div class="container">
-        <nav aria-label="Kruimelpad"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Verzending en retourneren</li></ol></nav>
-        <p class="eyebrow">Klantenservice</p>
-        <h1 class="display">Verzending &amp; retour</h1>
+
+        <nav aria-label="Kruimelpad">
+
+          <ol class="breadcrumb">
+
+            <li>
+              <a href="index.html">
+                Home
+              </a>
+            </li>
+
+            <li aria-current="page">
+              Verzending en retourneren
+            </li>
+
+          </ol>
+
+        </nav>
+
+        <p class="eyebrow">
+          Klantenservice
+        </p>
+
+        <h1 class="display">
+          Verzending &amp; retour
+        </h1>
+
       </div>
+
     </section>
+
+    <!-- PAGE CONTENT -->
+
     <section class="section">
+
       <div class="container prose">
-        <div class="demo-banner" role="note">
-          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#info"></use></svg>
-          <p><strong>Nog niet vastgesteld.</strong> GetSet verwerkt op dit moment nog geen echte bestellingen. De voorwaarden voor verzending en retourneren worden hier gepubliceerd zodra ze bekend zijn.</p>
+
+        <div
+          class="demo-banner"
+          id="shipping-demo-banner"
+          role="note"
+        >
+
+          <svg aria-hidden="true">
+            <use href="assets/icons/sprite.svg#info"></use>
+          </svg>
+
+          <p>
+            <strong>Webshop in voorbereiding.</strong>
+            GetSet verwerkt momenteel nog geen echte bestellingen.
+            De definitieve verzend- en retourvoorwaarden worden
+            gepubliceerd voordat de webshop wordt geopend.
+          </p>
+
         </div>
-        <h2>Verzending</h2>
-        <p>Levertijden en verzendkosten zijn nog niet bepaald. In de winkelwagen en bij het afrekenen staat daarom “nog niet vastgesteld”.</p>
-        <h2>Retourneren</h2>
-        <p>De retourvoorwaarden volgen samen met de start van de echte verkoop.</p>
-        <h2>Vragen?</h2>
-        <p>Wil je nu al iets weten? Stuur ons een bericht via de <a href="contact.html">contactpagina</a>.</p>
+
+        <p>
+          Bij GetSet willen we het beginnen met een nieuwe sport
+          zo eenvoudig mogelijk maken. Daar hoort ook duidelijke
+          informatie over je bestelling, verzending en eventuele
+          retournering bij.
+        </p>
+
+        <!-- VERZENDING -->
+
+        <h2>1. Verzending</h2>
+
+        <p>
+          Bestellingen worden zorgvuldig verpakt en verzonden
+          naar het adres dat je tijdens het bestellen opgeeft.
+        </p>
+
+        <h3>Verzendmethode</h3>
+
+        <p>
+          Onze bestellingen worden verzonden via:
+          <strong id="shipping-carrier">
+            Nog niet vastgesteld
+          </strong>.
+        </p>
+
+        <h3>Verzendgebied</h3>
+
+        <p>
+          Wij bereiden verzending voor naar:
+          <strong id="shipping-countries">
+            Nederland
+          </strong>.
+        </p>
+
+        <h3>Verzendkosten</h3>
+
+        <p>
+          De standaard verzendkosten bedragen:
+          <strong id="shipping-cost">
+            Nog niet vastgesteld
+          </strong>.
+        </p>
+
+        <p id="free-shipping-info" hidden></p>
+
+        <p>
+          De toepasselijke verzendkosten worden tijdens het
+          bestelproces duidelijk weergegeven voordat je de
+          bestelling definitief plaatst.
+        </p>
+
+        <!-- LEVERTIJD -->
+
+        <h2>2. Levertijd</h2>
+
+        <p>
+          De verwachte levertijd is:
+          <strong id="shipping-delivery-time">
+            Nog niet vastgesteld
+          </strong>.
+        </p>
+
+        <p>
+          Mocht een bestelling vertraging oplopen, dan nemen
+          wij contact met je op via de contactgegevens die
+          je bij je bestelling hebt opgegeven.
+        </p>
+
+        <!-- HERROEPINGSRECHT -->
+
+        <h2>3. Herroepingsrecht</h2>
+
+        <p>
+          Bij een online aankoop hebben consumenten in beginsel
+          het recht om binnen de wettelijke bedenktijd van
+          14 dagen na ontvangst van het product de aankoop
+          zonder opgave van reden te herroepen.
+        </p>
+
+        <p>
+          Eventuele wettelijke uitzonderingen op het
+          herroepingsrecht worden beschreven in onze
+          algemene voorwaarden.
+        </p>
+
+        <p>
+          Je kunt gebruikmaken van het
+          <a href="herroepingsrecht.html">
+            formulier voor herroeping
+          </a>
+          om aan ons door te geven dat je een aankoop wilt
+          herroepen. Het gebruik van dit formulier is niet
+          verplicht.
+        </p>
+
+        <p>
+          Na het melden van de herroeping heb je in beginsel
+          nog 14 dagen om het product terug te sturen.
+        </p>
+
+        <!-- RETOURNEREN -->
+
+        <h2>4. Een product retourneren</h2>
+
+        <p>
+          Wil je gebruikmaken van je herroepingsrecht?
+          Volg dan onderstaande stappen:
+        </p>
+
+        <ol>
+
+          <li>
+            Laat ons via de contactpagina of het
+            herroepingsformulier weten dat je de bestelling
+            wilt herroepen.
+          </li>
+
+          <li>
+            Vermeld indien mogelijk je bestelnummer,
+            naam en de producten die je wilt retourneren.
+          </li>
+
+          <li>
+            Verpak de producten zorgvuldig, bij voorkeur
+            in de originele verpakking.
+          </li>
+
+          <li>
+            Verstuur de producten naar het vermelde
+            retouradres.
+          </li>
+
+          <li>
+            Bewaar het verzendbewijs totdat de retourzending
+            volledig is afgehandeld.
+          </li>
+
+        </ol>
+
+        <!-- RETOURKOSTEN -->
+
+        <h2>5. Retourkosten</h2>
+
+        <p id="return-cost-policy">
+          Het beleid voor de kosten van retourzendingen
+          is nog niet definitief vastgesteld.
+        </p>
+
+        <p>
+          Bij een verkeerd geleverd of gebrekkig product
+          gelden andere regels dan bij een gewone herroeping.
+          Wettelijke consumentenrechten blijven altijd van
+          toepassing.
+        </p>
+
+        <!-- RETOURADRES -->
+
+        <h2>6. Retouradres</h2>
+
+        <p>
+          Producten kunnen worden teruggestuurd naar
+          het volgende retouradres:
+        </p>
+
+        <address id="return-address">
+          GetSet<br>
+          Retouradres nog niet vastgesteld
+        </address>
+
+        <p>
+          Gebruik niet automatisch het algemene postadres
+          van Stichting Studentenbedrijf als retouradres.
+          Het specifieke retouradres van GetSet wordt
+          voor de start van de verkoop bekendgemaakt.
+        </p>
+
+        <!-- TERUGBETALING -->
+
+        <h2>7. Terugbetaling</h2>
+
+        <p>
+          Wanneer je rechtsgeldig gebruikmaakt van het
+          herroepingsrecht, betalen wij het verschuldigde
+          bedrag uiterlijk binnen 14 dagen na ontvangst
+          van de herroepingsmelding terug.
+        </p>
+
+        <p>
+          Bij herroeping van de volledige bestelling worden
+          ook de oorspronkelijke standaard verzendkosten
+          terugbetaald.
+        </p>
+
+        <p>
+          Wij mogen wachten met terugbetalen totdat wij
+          de producten hebben ontvangen of totdat je hebt
+          aangetoond dat de producten zijn teruggestuurd,
+          afhankelijk van welk moment het eerst plaatsvindt.
+        </p>
+
+        <p>
+          De terugbetaling vindt plaats via dezelfde
+          betaalmethode als waarmee de oorspronkelijke
+          bestelling is betaald, tenzij anders overeengekomen.
+          Hiervoor worden geen extra kosten in rekening gebracht.
+        </p>
+
+        <!-- PRODUCTCONDITIE -->
+
+        <h2>8. Staat van geretourneerde producten</h2>
+
+        <p>
+          Je mag een product bekijken en beoordelen zoals
+          je dat ook in een fysieke winkel zou kunnen doen.
+        </p>
+
+        <p>
+          Wanneer een product verder is gebruikt dan nodig
+          is om de aard, kenmerken en werking ervan vast
+          te stellen, kan er sprake zijn van waardevermindering.
+        </p>
+
+        <p>
+          Wij verzoeken je producten zorgvuldig en indien
+          mogelijk compleet terug te sturen.
+        </p>
+
+        <!-- BESCHADIGDE PRODUCTEN -->
+
+        <h2>9. Beschadigde of verkeerde producten</h2>
+
+        <p>
+          Heb je een beschadigd, gebrekkig of verkeerd
+          product ontvangen? Neem dan contact met ons op.
+          Vermeld indien mogelijk je bestelnummer en geef
+          een beschrijving van het probleem.
+        </p>
+
+        <p>
+          Wij zoeken samen met jou naar een passende
+          oplossing, met behoud van je wettelijke rechten.
+        </p>
+
+        <!-- CONTACT -->
+
+        <h2>10. Vragen over je bestelling?</h2>
+
+        <p>
+          Heb je vragen over verzending, levertijden,
+          retourneren of terugbetalingen?
+        </p>
+
+        <p>
+          Neem contact met ons op via de
+          <a href="contact.html">
+            contactpagina
+          </a>.
+        </p>
+
+        <p id="shipping-contact-email" hidden></p>
+
+        <p id="shipping-contact-phone" hidden></p>
+
+        <!-- BEDRIJFSGEGEVENS -->
+
+        <h2>11. Bedrijfsgegevens</h2>
+
+        <p>
+          GetSet is een studentenbedrijf dat opereert
+          onder Stichting Studentenbedrijf.
+        </p>
+
+        <address>
+
+          <strong>Stichting Studentenbedrijf</strong>
+
+          <br>
+
+          Postbus 116
+
+          <br>
+
+          3870 CC Hoevelaken
+
+          <br>
+
+          Nederland
+
+        </address>
+
+        <p>
+
+          KvK-nummer: 91915775
+
+          <br>
+
+          Btw-nummer: NL865815720B01
+
+        </p>
+
+        <!-- OVERIGE DOCUMENTEN -->
+
+        <h2>12. Overige informatie</h2>
+
+        <ul>
+
+          <li>
+            <a href="algemene-voorwaarden.html">
+              Algemene voorwaarden
+            </a>
+          </li>
+
+          <li>
+            <a href="herroepingsrecht.html">
+              Formulier voor herroeping
+            </a>
+          </li>
+
+          <li>
+            <a href="privacy.html">
+              Privacyverklaring
+            </a>
+          </li>
+
+        </ul>
+
       </div>
+
     </section>
+
   </main>
 
   <div data-site-footer></div>
+
+  <!-- DYNAMISCHE VERZEND- EN RETOURINSTELLINGEN -->
+
+  <script type="module">
+
+    const currencyFormatter = new Intl.NumberFormat(
+      'nl-NL',
+      {
+        style: 'currency',
+        currency: 'EUR'
+      }
+    );
+
+    function setText(id, value) {
+
+      const element = document.getElementById(id);
+
+      if (element && value !== undefined && value !== null) {
+
+        element.textContent = value;
+
+      }
+
+    }
+
+    function hasValidPrice(value) {
+
+      return (
+        typeof value === 'number' &&
+        Number.isFinite(value) &&
+        value >= 0
+      );
+
+    }
+
+    function addContactLink(id, label, value, href) {
+
+      const element = document.getElementById(id);
+
+      if (!element || !value) return;
+
+      element.replaceChildren();
+
+      const text = document.createTextNode(label);
+
+      const link = document.createElement('a');
+
+      link.href = href;
+
+      link.textContent = value;
+
+      element.append(text, link);
+
+      element.hidden = false;
+
+    }
+
+    async function loadShippingSettings() {
+
+      try {
+
+        const response = await fetch('data/settings.json');
+
+        if (!response.ok) {
+
+          throw new Error(
+            'Instellingen konden niet worden geladen.'
+          );
+
+        }
+
+        const settings = await response.json();
+
+        const shipping = settings.shipping || {};
+
+        const returns = settings.returns || {};
+
+        const contact = settings.contact || {};
+
+        const returnAddress = returns.returnAddress || {};
+
+        // Verzendbedrijf
+
+        if (
+          typeof shipping.carrier === 'string' &&
+          shipping.carrier.trim()
+        ) {
+
+          setText(
+            'shipping-carrier',
+            shipping.carrier
+          );
+
+        }
+
+        // Verzendlanden
+
+        if (
+          Array.isArray(shipping.availableCountries) &&
+          shipping.availableCountries.length
+        ) {
+
+          setText(
+            'shipping-countries',
+            shipping.availableCountries.join(', ')
+          );
+
+        }
+
+        // Verzendkosten
+
+        if (hasValidPrice(shipping.cost)) {
+
+          setText(
+            'shipping-cost',
+            shipping.cost === 0
+              ? 'Gratis'
+              : currencyFormatter.format(shipping.cost)
+          );
+
+        }
+
+        // Gratis verzending
+
+        if (
+          hasValidPrice(shipping.freeShippingThreshold) &&
+          shipping.freeShippingThreshold > 0
+        ) {
+
+          const freeShippingElement =
+            document.getElementById('free-shipping-info');
+
+          freeShippingElement.textContent =
+            'Bij bestellingen vanaf ' +
+            currencyFormatter.format(
+              shipping.freeShippingThreshold
+            ) +
+            ' worden geen standaard verzendkosten gerekend.';
+
+          freeShippingElement.hidden = false;
+
+        }
+
+        // Levertijd
+
+        if (
+          typeof shipping.deliveryTime === 'string' &&
+          shipping.deliveryTime.trim()
+        ) {
+
+          setText(
+            'shipping-delivery-time',
+            shipping.deliveryTime
+          );
+
+        }
+
+        // Retourkosten
+
+        if (returns.customerPaysReturnShipping === true) {
+
+          setText(
+            'return-cost-policy',
+            'Bij een reguliere herroeping zijn de directe ' +
+            'kosten voor het terugsturen van producten ' +
+            'voor rekening van de klant.'
+          );
+
+        } else if (
+          returns.customerPaysReturnShipping === false
+        ) {
+
+          setText(
+            'return-cost-policy',
+            'Bij een reguliere herroeping neemt GetSet ' +
+            'de kosten voor het terugsturen van producten ' +
+            'voor zijn rekening.'
+          );
+
+        }
+
+        // Retouradres
+
+        const hasCompleteReturnAddress = Boolean(
+          returnAddress.street &&
+          returnAddress.postalCode &&
+          returnAddress.city
+        );
+
+        if (hasCompleteReturnAddress) {
+
+          const addressElement =
+            document.getElementById('return-address');
+
+          addressElement.replaceChildren();
+
+          const addressLines = [
+
+            returnAddress.name || 'GetSet',
+
+            returnAddress.street,
+
+            returnAddress.postalCode +
+              ' ' +
+              returnAddress.city,
+
+            returnAddress.country || 'Nederland'
+
+          ];
+
+          addressLines.forEach((line, index) => {
+
+            if (index > 0) {
+
+              addressElement.appendChild(
+                document.createElement('br')
+              );
+
+            }
+
+            addressElement.appendChild(
+              document.createTextNode(line)
+            );
+
+          });
+
+        }
+
+        // Contactgegevens
+
+        if (
+          typeof contact.email === 'string' &&
+          contact.email.trim()
+        ) {
+
+          addContactLink(
+
+            'shipping-contact-email',
+
+            'E-mailadres: ',
+
+            contact.email,
+
+            'mailto:' + contact.email
+
+          );
+
+        }
+
+        if (
+          typeof contact.phone === 'string' &&
+          contact.phone.trim()
+        ) {
+
+          addContactLink(
+
+            'shipping-contact-phone',
+
+            'Telefoonnummer: ',
+
+            contact.phone,
+
+            'tel:' +
+              contact.phone.replace(/[^\d+]/g, '')
+
+          );
+
+        }
+
+        // Controle verplichte instellingen
+
+        const requiredSettingsComplete = Boolean(
+
+          typeof shipping.carrier === 'string' &&
+
+          shipping.carrier.trim() &&
+
+          hasValidPrice(shipping.cost) &&
+
+          typeof shipping.deliveryTime === 'string' &&
+
+          shipping.deliveryTime.trim() &&
+
+          hasCompleteReturnAddress &&
+
+          typeof returns.customerPaysReturnShipping ===
+            'boolean' &&
+
+          contact.email
+
+        );
+
+        // Demonstratiemelding
+
+        const demoBanner = document.getElementById(
+          'shipping-demo-banner'
+        );
+
+        if (
+          settings.demoMode === false &&
+          requiredSettingsComplete
+        ) {
+
+          demoBanner.hidden = true;
+
+        } else {
+
+          demoBanner.hidden = false;
+
+        }
+
+      } catch (error) {
+
+        console.warn(
+          'GetSet verzendinstellingen:',
+          error.message
+        );
+
+      }
+
+    }
+
+    loadShippingSettings();
+
+  </script>
+
 </body>
+
 </html>
