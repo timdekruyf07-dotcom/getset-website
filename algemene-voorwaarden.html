@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Algemene voorwaarden — GetSet</title>
+
+  <meta name="description"
+    content="De officiële verkoopvoorwaarden van GetSet en Stichting Studentenbedrijf.">
+
+  <meta name="theme-color" content="#061225">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body data-page="info">
+
+  <a class="skip-link" href="#main">
+    Direct naar de inhoud
+  </a>
+
+  <div data-site-header></div>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+
+        <nav aria-label="Kruimelpad">
+          <ol class="breadcrumb">
+            <li>
+              <a href="index.html">Home</a>
+            </li>
+            <li aria-current="page">
+              Algemene voorwaarden
+            </li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">Klantenservice</p>
+
+        <h1 class="display">
+          Algemene voorwaarden
+        </h1>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+
+        <div class="demo-banner" role="note">
+
+          <p>
+            <strong>Webshop in voorbereiding.</strong>
+            De officiële verkoopvoorwaarden worden
+            aangevuld met de gegevens van GetSet
+            voordat de webshop wordt geopend.
+          </p>
+
+        </div>
+
+        <h2>Verkoopvoorwaarden</h2>
+
+        <p>
+          Voor aankopen bij GetSet gelden de
+          verkoopvoorwaarden van Stichting Studentenbedrijf,
+          versie 8 september 2026.
+        </p>
+
+        <p>
+          Stichting Studentenbedrijf is de juridische
+          verkoper. GetSet verzorgt de uitvoering van
+          bestellingen, klantcommunicatie, levering,
+          retouren en klachtenafhandeling onder
+          begeleiding van de onderwijsinstelling.
+        </p>
+
+        <h2>Officieel document</h2>
+
+        <div id="terms-document">
+
+          <p>
+            De definitieve verkoopvoorwaarden zijn
+            binnenkort beschikbaar.
+          </p>
+
+        </div>
+
+        <h2>Gegevens van de juridische verkoper</h2>
+
+        <address>
+          <strong>Stichting Studentenbedrijf</strong>
+          <br>
+          Mauritslaan 17
+          <br>
+          3871 CG Hoevelaken
+          <br><br>
+          Postbus 116
+          <br>
+          3870 CC Hoevelaken
+          <br>
+          Nederland
+        </address>
+
+        <p>
+          KvK-nummer: 91915775
+          <br>
+          Btw-nummer: NL865815720B01
+        </p>
+
+        <p>
+          Website:
+          <a href="https://www.studentenbedrijf.nl/"
+             target="_blank"
+             rel="noopener noreferrer">
+            studentenbedrijf.nl
+          </a>
+        </p>
+
+        <h2>Gegevens van GetSet</h2>
+
+        <p>
+          <strong>Naam:</strong> GetSet
+          <br>
+          <strong>Onderwijsinstelling:</strong>
+          MBO ROC Aventus Apeldoorn
+        </p>
+
+        <p>
+          <strong>Webshop:</strong>
+          <a href="index.html">GetSet</a>
+        </p>
+
+        <p id="terms-email" hidden></p>
+
+        <h2>Herroepingsrecht en retourneren</h2>
+
+        <p>
+          Meer informatie over het herroepen van een
+          bestelling, retourzendingen en terugbetalingen
+          vind je op de volgende pagina's.
+        </p>
+
+        <ul>
+          <li>
+            <a href="herroepingsrecht.html">
+              Formulier voor herroeping
+            </a>
+          </li>
+
+          <li>
+            <a href="verzending-retourneren.html">
+              Verzending en retourneren
+            </a>
+          </li>
+
+          <li>
+            <a href="privacy.html">
+              Privacyverklaring
+            </a>
+          </li>
+        </ul>
+
+        <h2>Vragen over de voorwaarden?</h2>
+
+        <p>
+          Neem contact met ons op via onze
+          <a href="contact.html">contactpagina</a>.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div data-site-footer></div>
+
+  <script type="module">
+
+    async function loadTermsSettings() {
+
+      try {
+
+        const response = await fetch('data/settings.json');
+
+        if (!response.ok) return;
+
+        const settings = await response.json();
+
+        const email = settings.contact?.email;
+
+        const documentUrl =
+          settings.legal?.termsDocumentUrl;
+
+        if (typeof email === 'string' && email.trim()) {
+
+          const element =
+            document.getElementById('terms-email');
+
+          const label =
+            document.createElement('strong');
+
+          label.textContent = 'E-mailadres: ';
+
+          const link =
+            document.createElement('a');
+
+          link.href = 'mailto:' + email;
+
+          link.textContent = email;
+
+          element.replaceChildren(label, link);
+
+          element.hidden = false;
+
+        }
+
+        if (
+          typeof documentUrl === 'string' &&
+          documentUrl.trim()
+        ) {
+
+          const url = new URL(
+            documentUrl,
+            document.baseURI
+          );
+
+          if (url.origin !== location.origin) return;
+
+          const documentContainer =
+            document.getElementById('terms-document');
+
+          const paragraph =
+            document.createElement('p');
+
+          paragraph.textContent =
+            'Bekijk of bewaar hieronder de volledige ' +
+            'officiële verkoopvoorwaarden.';
+
+          const link =
+            document.createElement('a');
+
+          link.href = url.href;
+
+          link.target = '_blank';
+
+          link.rel = 'noopener noreferrer';
+
+          link.textContent =
+            'Bekijk de algemene voorwaarden (PDF)';
+
+          documentContainer.replaceChildren(
+            paragraph,
+            link
+          );
+
+        }
+
+      } catch (error) {
+
+        console.warn(
+          'GetSet verkoopvoorwaarden:',
+          error.message
+        );
+
+      }
+
+    }
+
+    loadTermsSettings();
+
+  </script>
+
+</body>
+</html>
